@@ -70,12 +70,16 @@ class PipelineTests(unittest.TestCase):
         self.assertAlmostEqual(scores["micro"]["recall"], 2 / 3)
         self.assertAlmostEqual(scores["micro"]["f1"], 2 / 3)
         self.assertAlmostEqual(scores["macro"]["f1"], 5 / 9)
+        self.assertAlmostEqual(scores["name_only"]["f1"], 1.0)
         self.assertEqual(scores["false_positives"], {"Organizations": ["Denver"]})
         self.assertEqual(scores["false_negatives"], {"Locations": ["Denver"]})
 
-    def test_knowledge_graph_queries(self):
+    def test_knowledge_graph_queries_and_schema(self):
         graph = build_sample_graph()
-        self.assertEqual(graph.orgs_co_mentioned_with("maria gomez"), ["Northwind Logistics"])
+        self.assertEqual(
+            graph.orgs_co_mentioned_with("maria gomez"),
+            ["Apex Freight", "Northwind Logistics"],
+        )
         self.assertEqual(graph.orgs_co_mentioned_with("Priya Nair"), ["Harborline Freight"])
         self.assertEqual(graph.orgs_co_mentioned_with("Nobody"), [])
         self.assertEqual(graph.companies_in("denver"), ["Northwind Logistics"])
@@ -83,10 +87,16 @@ class PipelineTests(unittest.TestCase):
 
         small = KnowledgeGraph()
         small.add_node("a", "Article", title="A")
+        small.add_node("org", "Organization", name="Northwind")
+        small.add_node("bad_loc", "Organization", name="Denver")
         with self.assertRaises(ValueError):
             small.add_node("a", "Person", name="A")
         with self.assertRaises(ValueError):
             small.add_edge("a", "mentions", "missing")
+        with self.assertRaises(ValueError):
+            small.add_edge("org", "locatedIn", "bad_loc")
+        with self.assertRaises(ValueError):
+            small.add_edge("a", "unknownRel", "org")
 
 
 if __name__ == "__main__":
