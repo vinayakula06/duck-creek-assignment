@@ -43,13 +43,19 @@ RETURN DISTINCT o.name
 
 ### Part A — Article Cleaning & Weekly Counts
 
+![Part A Diagram](screenshots/part_a_diagram.png)
+
 ![Part A Output](screenshots/part_a.png)
 
 ### Part B1 — Entity Extraction Evaluation
 
+![Part B1 Diagram](screenshots/part_b1_diagram.png)
+
 ![Part B1 Evaluation](screenshots/part_b1.png)
 
 ### Part B2 — Knowledge Graph & Co-Mention Query
+
+![Part B2 Diagram](screenshots/part_b2_diagram.png)
 
 ![Part B2 Knowledge Graph](screenshots/part_b2.png)
 
