@@ -52,3 +52,7 @@ RETURN DISTINCT o.name
 ### Part B2 — Knowledge Graph & Co-Mention Query
 
 ![Part B2 Knowledge Graph](screenshots/part_b2.png)
+
+### Unit Tests
+
+![Unit Tests](screenshots/tests.png)
